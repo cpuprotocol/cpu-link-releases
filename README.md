@@ -6,7 +6,7 @@ The first public edition is **CLI-only**, with launch packages for **Windows x64
 
 **Under 3 seconds in CPU Link for the benchmarked SL/TP edit.** Across 12 verified Mainnet edits, average MCP round trips ranged from **2.21 to 2.50 seconds** by model configuration. The fastest full Codex turn averaged **11.69 seconds**, including model processing, client review and dispatch, the MCP call and the final reply. See the [benchmark methodology and data](docs/BENCHMARK.md).
 
-- [GitHub Releases](https://github.com/cpuprotocol/cpu-link-releases/releases) lists available packages. Select the CLI-only asset from the release named in the launch announcement.
+- [Download CPU Link CLI alpha19](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.19) for Windows x64, macOS Apple Silicon or Intel, and Linux x64 or ARM64.
 - [Install and configure from scratch](docs/CLI.md) covers the Windows, macOS and Linux packages, Lighter credentials, Codex, Claude Code, Claude Desktop and Gemini CLI.
 - [Ecosystem benchmark](docs/ECOSYSTEM-BENCHMARK.md) compares CPU Link, Lighter Agent Kit and chat without tools using Sol and Terra.
 - [Model benchmark](docs/BENCHMARK.md) compares Sol, Luna, Terra and Astra on identical Mainnet edits. The sample CSVs are in the same folder.

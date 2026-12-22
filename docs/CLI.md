@@ -18,7 +18,7 @@ On macOS or Linux, run `uname -m` to check your architecture. Linux packages are
 
 ## Install on Windows x64
 
-1. Open [GitHub Releases](https://github.com/cpuprotocol/cpu-link-releases/releases) and select the Windows x64 **CLI-only** ZIP from the release announced by CPU Protocol. Older tester packages are labeled separately by version. The ZIP includes Python and the application dependencies.
+1. Open [CPU Link CLI alpha19](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.19) and download the Windows x64 **CLI-only** ZIP. The ZIP includes Python and the application dependencies.
 2. Use Windows PowerShell to check the ZIP against the release's SHA-256 value. Replace the example filename with the downloaded ZIP's full path.
 
 ```powershell
@@ -36,7 +36,7 @@ Use the same PowerShell session for the commands below. Install and sign in to y
 
 ## Install on macOS or Linux
 
-Download the matching ZIP from [GitHub Releases](https://github.com/cpuprotocol/cpu-link-releases/releases). Replace the example filename below and compare the SHA-256 value to the checksum file attached to the release.
+Download the matching ZIP from [CPU Link CLI alpha19](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.19). Replace the example filename below and compare the SHA-256 value to the checksum file attached to the release.
 
 ```bash
 archive="$HOME/Downloads/cpu-lighter-mcp-cli-darwin-arm64.zip"
