@@ -1,0 +1,207 @@
+# CPU Link CLI
+
+CPU Link runs a local MCP server from CPU Protocol. It lets a compatible AI client read your Lighter account and submit instructions such as opening or closing positions and managing stop-loss and take-profit orders. The first public edition is **CLI-only**. The launch targets **Windows x64, macOS Apple Silicon and Intel, and Linux x64 and ARM64**. Lighter Mainnet and Testnet are supported. CPU Link desktop packages for Windows, macOS and Linux are planned for a later build.
+
+## Choose your package
+
+Use the CLI-only asset from the version named in the launch announcement. Each package includes Python and the application dependencies.
+
+| Platform | Package |
+| --- | --- |
+| Windows x64 | `cpu-lighter-mcp-cli-windows-amd64.zip` |
+| macOS Apple Silicon | `cpu-lighter-mcp-cli-darwin-arm64.zip` |
+| macOS Intel | `cpu-lighter-mcp-cli-darwin-x86_64.zip` |
+| Linux x64 | `cpu-lighter-mcp-cli-linux-x86_64.zip` |
+| Linux ARM64 | `cpu-lighter-mcp-cli-linux-aarch64.zip` |
+
+On macOS or Linux, run `uname -m` to check your architecture. Linux packages are built against Ubuntu 22.04 and require compatible glibc and a running, unlocked Secret Service keyring, such as GNOME Keyring. macOS stores the API key in Keychain.
+
+## Install on Windows x64
+
+1. Open [GitHub Releases](https://github.com/cpuprotocol/cpu-link-releases/releases) and select the Windows x64 **CLI-only** ZIP from the release announced by CPU Protocol. Older tester packages are labeled separately by version. The ZIP includes Python and the application dependencies.
+2. Use Windows PowerShell to check the ZIP against the release's SHA-256 value. Replace the example filename with the downloaded ZIP's full path.
+
+```powershell
+Get-FileHash -Algorithm SHA256 "C:\path\to\CPU-Link-Windows-x64-CLI-only.zip"
+```
+
+3. Extract the entire ZIP into a folder you can keep, such as `C:\Tools\CPU-Link`. Keep the executable and its bundled dependencies together. Set the path below to match your installation.
+
+```powershell
+$cpuLink = 'C:\Tools\CPU-Link\cpu-lighter-mcp\cpu-lighter-mcp.exe'
+& $cpuLink version
+```
+
+Use the same PowerShell session for the commands below. Install and sign in to your preferred AI client separately.
+
+## Install on macOS or Linux
+
+Download the matching ZIP from [GitHub Releases](https://github.com/cpuprotocol/cpu-link-releases/releases). Replace the example filename below and compare the SHA-256 value to the checksum file attached to the release.
+
+```bash
+archive="$HOME/Downloads/cpu-lighter-mcp-cli-darwin-arm64.zip"
+shasum -a 256 "$archive"  # macOS; use sha256sum "$archive" on Linux
+mkdir -p "$HOME/Applications/CPU-Link"
+unzip "$archive" -d "$HOME/Applications/CPU-Link"
+cpuLink="$HOME/Applications/CPU-Link/cpu-lighter-mcp/cpu-lighter-mcp"
+"$cpuLink" version
+```
+
+Keep the entire extracted directory. On macOS, check the release notes for notarization status before opening the package. On Linux, if your extractor drops executable permissions, run `chmod +x "$cpuLink"`.
+
+## Create and store a Lighter API key
+
+Start in the [Lighter Testnet app](https://testnet.app.lighter.xyz/). Connect your wallet, create a Testnet account if needed, and use the app's API Keys screen to create a dedicated key. Keep the **Account Index**, **API Key Index**, and **API Private Key** from the same account or subaccount on the same network. Testnet and [Mainnet](https://app.lighter.xyz/) each require their own credentials. See the [official Lighter SDK setup example](https://github.com/elliottech/lighter-python/blob/main/examples/system_setup.py).
+
+Run this block with your two numeric indexes. The API private key goes only into the hidden `credentials set` prompt. Keep it out of chats, command arguments, client configuration, and support reports. CPU Link uses the Lighter API private key, never your wallet private key or recovery phrase.
+
+```powershell
+$accountIndex = [int](Read-Host 'Lighter Testnet Account Index')
+$apiKeyIndex = [int](Read-Host 'Lighter Testnet API Key Index')
+& $cpuLink configure --deployment testnet --default-deployment testnet --account-index $accountIndex --api-key-index $apiKeyIndex --default-margin-mode isolated --profile standard --confirm-orders --no-live-trading
+& $cpuLink credentials set --deployment testnet
+& $cpuLink doctor --deployment testnet
+```
+
+On macOS or Linux, use Terminal and the path variable defined above.
+
+```bash
+printf 'Lighter Testnet Account Index: '; read -r account_index
+printf 'Lighter Testnet API Key Index: '; read -r api_key_index
+"$cpuLink" configure --deployment testnet --default-deployment testnet --account-index "$account_index" --api-key-index "$api_key_index" --default-margin-mode isolated --profile standard --confirm-orders --no-live-trading
+"$cpuLink" credentials set --deployment testnet
+"$cpuLink" doctor --deployment testnet
+```
+
+For the remaining CPU Link commands, use `& $cpuLink` in PowerShell and `"$cpuLink"` in macOS or Linux Terminal. Client registration commands are identical once the path variable is set. For Claude Desktop on macOS use the absolute path printed by `printf '%s\n' "$cpuLink"` in the JSON.
+
+Wait for diagnostics to pass before enabling writes. To set up Mainnet later, repeat the configuration, credential and diagnostic commands with `mainnet` and the matching Mainnet indexes and key. Keep Testnet as the default by omitting `--default-deployment` from the Mainnet configuration command. Mainnet orders use real funds.
+
+## Robinhood Chain preview
+
+The development build adds Lighter on Robinhood Chain mainnet as `robinhood`. It uses USDG and a separate API key created on the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). Public market reads have been verified. Authenticated trading is pending acceptance. The alpha18 distributable ZIPs cover Lighter Mainnet and Testnet.
+
+Run the following with a build that lists `robinhood` in `configure --help`.
+
+```powershell
+$accountIndex = [int](Read-Host 'Robinhood Chain Account Index')
+$apiKeyIndex = [int](Read-Host 'Robinhood Chain API Key Index')
+& $cpuLink configure --deployment robinhood --account-index $accountIndex --api-key-index $apiKeyIndex --confirm-orders --no-live-trading
+& $cpuLink credentials set --deployment robinhood
+& $cpuLink service restart
+& $cpuLink doctor --deployment robinhood
+```
+
+Use the Robinhood API private key in the local hidden prompt. If Testnet and Robinhood have identical account and API key indexes, register a key with a different index on one of those networks. Then explicitly name Robinhood Chain in your prompts to select that deployment.
+
+## Connect your AI client
+
+Choose one client below. Register the absolute executable path with the argument `serve`. The AI client starts a local MCP connection when it needs one.
+
+### Codex
+
+```powershell
+codex mcp add cpu-lighter -- "$cpuLink" serve
+codex mcp list
+```
+
+Reopen Codex or start a fresh session. See [Codex MCP setup](https://developers.openai.com/codex/mcp).
+
+### Claude Code
+
+```powershell
+claude mcp add --scope user --transport stdio cpu-lighter -- "$cpuLink" serve
+claude mcp list
+```
+
+Open a fresh Claude Code session and check `/mcp`. See [Claude Code MCP setup](https://code.claude.com/docs/en/mcp).
+
+### Claude Desktop
+
+Open **Settings → Developer → Edit Config**, where local developer configuration is available. Merge this entry into the existing `mcpServers` object, then fully quit and reopen Claude Desktop. Keep the double backslashes in the JSON path.
+
+```json
+{
+  "mcpServers": {
+    "cpu-lighter": {
+      "command": "C:\\Tools\\CPU-Link\\cpu-lighter-mcp\\cpu-lighter-mcp.exe",
+      "args": ["serve"]
+    }
+  }
+}
+```
+
+This same entry works for clients that accept this local `stdio` configuration format. For workspace restrictions and platform setup, see [Claude Desktop local MCP](https://support.claude.com/en/articles/10949351-getting-started-with-local-mcp-servers-on-claude-desktop).
+
+### Gemini CLI
+
+```powershell
+gemini mcp add --transport stdio --scope user cpu-lighter "$cpuLink" serve
+gemini mcp list
+```
+
+Open Gemini CLI and check `/mcp`. See [Gemini CLI MCP setup](https://google-gemini.github.io/gemini-cli/docs/tools/mcp-server).
+
+For OpenAI, this guide uses Codex's local `stdio` setup. CPU Link ships as a local process without a hosted MCP endpoint for ChatGPT web.
+
+## Run your first Testnet check
+
+Send this read-only prompt to your client.
+
+> Use CPU Link on Lighter Testnet. Show my trading defaults, positions and open orders. Keep this read-only.
+
+Once the client shows the expected network and account, you can enable Testnet writes. Keep order confirmation enabled for your first session. Client-side tool approval and CPU Link order confirmation are separate.
+
+```powershell
+& $cpuLink configure --deployment testnet --confirm-orders --live-trading
+```
+
+Try these prompts in sequence on a dedicated test account with test collateral. Check the market minimum first, and replace bracketed values before sending.
+
+1. Show the recommended minimum BTC margin at 20x on Lighter Testnet.
+2. On Lighter Testnet, open a BTC long at 20x with isolated margin using [test margin in USDC]. Ask me to confirm.
+3. On Lighter Testnet, set my BTC stop loss at 10% loss on margin and take profit at 30% gain on margin.
+4. On Lighter Testnet, close my BTC position and cancel pending BTC orders. Verify both are clear.
+
+For exact prices, state both levels explicitly. For percentages, specify whether you mean distance from entry or ROI on margin. A stop intended to lock in a gain can be placed once the market permits that trigger.
+
+```powershell
+& $cpuLink configure --deployment testnet --no-live-trading
+```
+
+Disabling writes is a permission change. Close positions and cancel orders first if that is your intended outcome.
+
+## Defaults, service and updates
+
+```powershell
+& $cpuLink configure --deployment testnet --default-margin-mode isolated
+& $cpuLink configure --deployment testnet --market BTC --default-leverage 20 --market-margin-mode isolated
+& $cpuLink service status
+& $cpuLink service restart
+& $cpuLink updates check
+```
+
+The per-market configuration applies when your prompt omits those fields. Explicit prompt values override defaults. Use `service restart` when the worker is idle, then reconnect your client if needed. Check the release notes for the update channel of your build.
+
+## Troubleshooting and support
+
+- If the client cannot find the server, check the absolute executable path, the `serve` argument and client permissions, then reopen the client.
+- If credentials fail, check that the network, two indexes and Lighter API private key all refer to the same account. Rerun `credentials set` locally and then `doctor`.
+- If a write is denied, check the network, live trading, confirmation settings and any client-side approval. If it is pending or uncertain, inspect the exchange before sending another instruction. A retry with a new key can represent a new order.
+
+```powershell
+& $cpuLink operations --deployment testnet
+& $cpuLink operations --deployment testnet --operation-id YOUR_OPERATION_ID --reconcile
+& $cpuLink benchmark --help
+```
+
+API keys live in Windows Credential Manager, macOS Keychain or the Linux Secret Service keyring. Settings are encrypted locally. CPU Link keeps benchmark reports on your device for manual sharing. Your AI client can receive account and order data returned by tools and process it according to its own privacy settings.
+
+When reporting a problem, share your CPU Link version, AI client, network, prompt and redacted status. Send suspected security issues privately. [CPU Protocol on X](https://x.com/cpuprotocol) carries release and support announcements.
+
+To uninstall, remove the server entry from your AI client and stop the service. If you also want to remove the saved credential, delete it for each configured network before deleting the extracted folder.
+
+```powershell
+& $cpuLink service stop
+& $cpuLink credentials delete --deployment testnet
+```

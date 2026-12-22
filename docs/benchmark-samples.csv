@@ -1,0 +1,13 @@
+sample_id,model,reasoning_effort,status,model_to_tool_request_ms,approval_and_dispatch_ms,mcp_total_ms,execution_confirmed_ms,model_and_orchestration_ms,turn_total_ms,cli_process_total_ms
+models-bf5e33e29b-1-gpt-6.2-sol,gpt-6.2-sol,low,success,4821.32,3636.34,2472.81,10930.48,10660.89,13133.7,14345.54
+models-bf5e33e29b-1-gpt-6-luna,gpt-6-luna,low,success,3323.62,4457.72,2525.02,10306.36,9329.7,11854.72,13086.58
+models-bf5e33e29b-1-gpt-6.1-terra,gpt-6.1-terra,low,success,4485.16,3995.64,2257.58,10738.38,10340.93,12598.51,13665.42
+models-bf5e33e29b-1-gpt-6.3-astra,gpt-6.3-astra,low,success,6975.47,3594.66,2450.26,13020.39,13005.02,15455.28,16659.89
+models-bf5e33e29b-2-gpt-6-luna,gpt-6-luna,low,success,5442.87,4049.12,2473.26,11965.24,11198.76,13672.02,14990.5
+models-bf5e33e29b-2-gpt-6.1-terra,gpt-6.1-terra,low,success,4189.05,3149.31,2150.76,9489.12,9033.04,11183.8,12221.64
+models-bf5e33e29b-2-gpt-6.3-astra,gpt-6.3-astra,low,success,6958.94,3427.06,2480.58,12866.58,12699.59,15180.17,16269.26
+models-bf5e33e29b-2-gpt-6.2-sol,gpt-6.2-sol,low,success,8137.05,2755.24,2482.33,13374.61,12701.96,15184.29,16407.84
+models-bf5e33e29b-3-gpt-6.1-terra,gpt-6.1-terra,low,success,4153.17,3092.95,2217.45,9463.58,9072.61,11290.06,12630.18
+models-bf5e33e29b-3-gpt-6.3-astra,gpt-6.3-astra,low,success,6024.73,3259.45,2474.79,11758.97,11525.74,14000.53,15196.77
+models-bf5e33e29b-3-gpt-6.2-sol,gpt-6.2-sol,low,success,6073.36,3638.19,2460.91,12172.45,11579.38,14040.29,15157.07
+models-bf5e33e29b-3-gpt-6-luna,gpt-6-luna,low,success,5613.51,3309.69,2514.41,11437.61,10451.97,12966.38,13968.22

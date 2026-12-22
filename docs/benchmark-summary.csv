@@ -1,0 +1,5 @@
+model,sample_count,success_count,reasoning_effort,model_to_tool_request_seconds,approval_and_dispatch_seconds,mcp_total_seconds,after_last_tool_seconds,model_and_orchestration_seconds,execution_confirmed_seconds,turn_total_seconds,cli_process_total_seconds
+gpt-6.2-sol,3,3,low,6.3439,3.3433,2.472,1.9602,11.6474,12.1592,14.1194,15.3035
+gpt-6-luna,3,3,low,4.7933,3.9388,2.5042,1.5946,10.3268,11.2364,12.831,14.0151
+gpt-6.1-terra,3,3,low,4.2758,3.4126,2.2086,1.7938,9.4822,9.897,11.6908,12.8391
+gpt-6.3-astra,3,3,low,6.653,3.4271,2.4685,2.33,12.4101,12.5486,14.8787,16.042
