@@ -79,7 +79,7 @@ Wait for diagnostics to pass before enabling writes. To set up Mainnet later, re
 
 ## Robinhood Chain preview
 
-CPU Link alpha19 adds Lighter on Robinhood Chain mainnet as `robinhood`. It uses USDG and a separate API key created on the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). Public market reads have been verified. Authenticated trading is pending acceptance. The alpha18 distributable ZIPs cover Lighter Mainnet and Testnet.
+CPU Link alpha19 adds Lighter on Robinhood Chain mainnet as `robinhood`. It uses USDG and a separate API key created on the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). Public market reads, API-key authentication, account limits and the authenticated open-orders endpoint have been verified. The Robinhood Chain integration is a preview. Live writes on this deployment have not completed acceptance. The alpha18 distributable ZIPs cover Lighter Mainnet and Testnet.
 
 Run the following with a build that lists `robinhood` in `configure --help`.
 
