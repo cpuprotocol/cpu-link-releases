@@ -47,7 +47,7 @@ cpuLink="$HOME/Applications/CPU-Link/cpu-lighter-mcp/cpu-lighter-mcp"
 "$cpuLink" version
 ```
 
-Keep the entire extracted directory. On macOS, check the release notes for notarization status before opening the package. On Linux, if your extractor drops executable permissions, run `chmod +x "$cpuLink"`.
+Keep the entire extracted directory. The macOS preview ZIPs are not notarized. Verify the published checksum and use macOS’s first-run approval if prompted. On Linux, if your extractor drops executable permissions, run `chmod +x "$cpuLink"`.
 
 ## Create and store a Lighter API key
 
@@ -79,7 +79,7 @@ Wait for diagnostics to pass before enabling writes. To set up Mainnet later, re
 
 ## Robinhood Chain preview
 
-The development build adds Lighter on Robinhood Chain mainnet as `robinhood`. It uses USDG and a separate API key created on the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). Public market reads have been verified. Authenticated trading is pending acceptance. The alpha18 distributable ZIPs cover Lighter Mainnet and Testnet.
+CPU Link alpha19 adds Lighter on Robinhood Chain mainnet as `robinhood`. It uses USDG and a separate API key created on the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). Public market reads have been verified. Authenticated trading is pending acceptance. The alpha18 distributable ZIPs cover Lighter Mainnet and Testnet.
 
 Run the following with a build that lists `robinhood` in `configure --help`.
 
@@ -181,7 +181,7 @@ Disabling writes is a permission change. Close positions and cancel orders first
 & $cpuLink updates check
 ```
 
-The per-market configuration applies when your prompt omits those fields. Explicit prompt values override defaults. Use `service restart` when the worker is idle, then reconnect your client if needed. Check the release notes for the update channel of your build.
+The per-market configuration applies when your prompt omits those fields. Explicit prompt values override defaults. Use `service restart` when the worker is idle, then reconnect your client if needed. For the move to CPUProtocol, install alpha19 manually using the new release ZIP. Existing tester builds continue to use their original Windows update feed. Automatic updates for the new Windows package depend on the CPUProtocol feed after publication.
 
 ## Troubleshooting and support
 
