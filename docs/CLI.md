@@ -1,6 +1,6 @@
 # CPU Link CLI
 
-CPU Link runs a local MCP server from CPU Protocol. It lets a compatible AI client read your Lighter account and submit instructions such as opening or closing positions and managing stop-loss and take-profit orders. The first public edition is **CLI-only**. The launch targets **Windows x64, macOS Apple Silicon and Intel, and Linux x64 and ARM64**. Lighter Mainnet and Testnet are supported. CPU Link desktop packages for Windows, macOS and Linux are planned for a later build.
+CPU Link runs a local MCP server from CPU Protocol. It lets a compatible AI client read your Lighter account and submit instructions such as opening or closing positions and managing stop-loss and take-profit orders. The first public edition is **CLI-only**. The launch targets **Windows x64, macOS Apple Silicon and Intel, and Linux x64 and ARM64**. CPU Link supports Lighter Mainnet, Testnet, and live trading on Lighter's Robinhood Chain deployment. CPU Link desktop packages for Windows, macOS and Linux are planned for a later build.
 
 ## Choose your package
 
@@ -77,9 +77,9 @@ For the remaining CPU Link commands, use `& $cpuLink` in PowerShell and `"$cpuLi
 
 Wait for diagnostics to pass before enabling writes. To set up Mainnet later, repeat the configuration, credential and diagnostic commands with `mainnet` and the matching Mainnet indexes and key. Keep Testnet as the default by omitting `--default-deployment` from the Mainnet configuration command. Mainnet orders use real funds.
 
-## Robinhood Chain preview
+## Robinhood Chain live trading
 
-CPU Link alpha19 adds Lighter on Robinhood Chain mainnet as `robinhood`. It uses USDG and a separate API key created on the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). Public market reads, API-key authentication, account limits and the authenticated open-orders endpoint have been verified. The Robinhood Chain integration is a preview. Live writes on this deployment have not completed acceptance. The alpha18 distributable ZIPs cover Lighter Mainnet and Testnet.
+CPU Link alpha19 supports live trading on Lighter's Robinhood Chain deployment (`robinhood`). It uses real USDG and a dedicated API key from the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). A live BTC acceptance run verified placing, modifying and canceling a post-only limit order, opening a position, creating reduce-only OCO protection, moving both triggers together, and closing with no open orders.
 
 Run the following with a build that lists `robinhood` in `configure --help`.
 
@@ -93,6 +93,32 @@ $apiKeyIndex = [int](Read-Host 'Robinhood Chain API Key Index')
 ```
 
 Use the Robinhood API private key in the local hidden prompt. If Testnet and Robinhood have identical account and API key indexes, register a key with a different index on one of those networks. Then explicitly name Robinhood Chain in your prompts to select that deployment.
+
+After diagnostics pass, enable live trading with order confirmations still required. The first command uses PowerShell. Use the second command in macOS or Linux Terminal.
+
+```powershell
+& $cpuLink configure --deployment robinhood --confirm-orders --live-trading
+```
+
+```bash
+"$cpuLink" configure --deployment robinhood --confirm-orders --live-trading
+```
+
+To disable writes, run the same command with `--no-live-trading` in place of `--live-trading`. Close positions and cancel orders first if you intend to leave the account flat.
+
+### Live BTC acceptance timings
+
+| Verified action | MCP time |
+| --- | ---: |
+| Place post-only limit order | 0.79 s |
+| Modify limit order | 0.76 s |
+| Cancel limit order | 0.70 s |
+| Open BTC long at 20× isolated | 2.69 s |
+| Place full-position reduce-only SL/TP as OCO | 1.27 s |
+| Move both SL/TP triggers together | 1.61 s |
+| Close the position and clear pending orders | 3.51 s |
+
+These are single-run wall-clock times for the MCP tool request and confirmation calls. Model processing, human review time and independent exchange cross-checks are outside the measurement. The position used less than 1 USDG of allocated margin. The final exchange check showed zero open positions and zero open orders, and live trading was disabled after the run.
 
 ## Connect your AI client
 

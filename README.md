@@ -1,6 +1,8 @@
 # CPU Link
 
-CPU Link is CPU Protocol's local MCP server for Lighter. Connect a compatible AI client to read account state and manage orders, positions and protection on Lighter Mainnet or Testnet.
+CPU Link is CPU Protocol's local MCP server for Lighter. Connect a compatible AI client to read account state and manage orders, positions and protection on Lighter Mainnet, Testnet, or Robinhood Chain.
+
+Alpha19 passed live trading acceptance on Robinhood Chain. The joint stop-loss and take-profit edit took **1.61 seconds** in the MCP server during that run. See the [Robinhood Chain setup and full timings](docs/CLI.md#robinhood-chain-live-trading).
 
 The first public edition is **CLI-only**, with launch packages for **Windows x64, macOS Apple Silicon and Intel, and Linux x64 and ARM64**. Desktop packages for Windows, macOS and Linux are planned for a later build. This public repository hosts release packages and user documentation. The development repository currently remains private.
 
