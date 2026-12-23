@@ -134,6 +134,24 @@ We tested the patched alpha20 source through the normal `serve` entry point on m
 
 All **78/78** calls completed with the fix. On the same test, the published alpha19 bridge completed **49/78** and returned `Connection refused` on the remaining calls. A 250-level snapshot was about **291 KB** on the wire. The slowest eight-call batch at that depth completed in **0.92 s**. Both eight-call batches with a deliberate two-second stdout read pause completed (**16/16**). A repeat using the packaged Apple Silicon executable also completed **78/78** standard calls and **16/16** paused-reader calls. The slowest eight-call batch at 250 levels in that repeat took **0.64 s**. Both runs used one macOS test environment. [Download the individual samples](https://github.com/cpuprotocol/cpu-link-releases/blob/main/docs/stdio-stress-alpha20.json).
 
+### Cross-platform validation
+
+The published alpha20 CLI passed **78/78 standard requests** and **16/16 requests with a two-second stdout read pause** on each tested platform. Each run used the normal `serve` entry point and the live BTC order book on Lighter's Robinhood Chain deployment, with three batches per depth and concurrency setting.
+
+The first six rows are median round-trip times per request. The final row is the slowest complete eight-request batch at the maximum depth.
+
+| Levels per side | Concurrent requests | macOS Apple Silicon | Windows x64 | Linux x64 | Linux ARM64 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 50 | 1 | 287 ms | 172 ms | 161 ms | 191 ms |
+| 50 | 4 | 141 ms | 86 ms | 92 ms | 57 ms |
+| 50 | 8 | 352 ms | 242 ms | 284 ms | 257 ms |
+| 250 | 1 | 331 ms | 204 ms | 156 ms | 193 ms |
+| 250 | 4 | 179 ms | 266 ms | 254 ms | 132 ms |
+| 250 | 8 | 476 ms | 328 ms | 238 ms | 233 ms |
+| 250 | 8 · slowest batch | 0.64 s | 0.59 s | 0.45 s | 0.43 s |
+
+Windows and Linux ran on GitHub-hosted runners. macOS ran locally on Apple Silicon. The timings include local queuing and the live exchange request, so hardware and network conditions can affect the comparison. [Download the individual samples](https://github.com/cpuprotocol/cpu-link-releases/blob/main/docs/stdio-stress-cross-platform-alpha20.json).
+
 ## Connect your AI client
 
 Choose one client below. Register the absolute executable path with the argument `serve`. The AI client starts a local MCP connection when it needs one.
