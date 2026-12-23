@@ -18,7 +18,7 @@ On macOS or Linux, run `uname -m` to check your architecture. Linux packages are
 
 ## Install on Windows x64
 
-1. Open [CPU Link CLI alpha20](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.20) and download the Windows x64 **CLI-only** ZIP. The ZIP includes Python and the application dependencies.
+1. Open [CPU Link CLI alpha21](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.21) and download the Windows x64 **CLI-only** ZIP. The ZIP includes Python and the application dependencies.
 2. Use Windows PowerShell to check the ZIP against the release's SHA-256 value. Replace the example filename with the downloaded ZIP's full path.
 
 ```powershell
@@ -36,7 +36,7 @@ Use the same PowerShell session for the commands below. Install and sign in to y
 
 ## Install on macOS or Linux
 
-Download the matching ZIP from [CPU Link CLI alpha20](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.20). Replace the example filename below and compare the SHA-256 value to the checksum file attached to the release.
+Download the matching ZIP from [CPU Link CLI alpha21](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.21). Replace the example filename below and compare the SHA-256 value to the checksum file attached to the release.
 
 ```bash
 archive="$HOME/Downloads/cpu-lighter-mcp-cli-darwin-arm64.zip"
@@ -48,6 +48,27 @@ cpuLink="$HOME/Applications/CPU-Link/cpu-lighter-mcp/cpu-lighter-mcp"
 ```
 
 Keep the entire extracted directory. The macOS preview ZIPs are not notarized. Verify the published checksum and use macOS’s first-run approval if prompted. On Linux, if your extractor drops executable permissions, run `chmod +x "$cpuLink"`.
+
+## Verify the release with CPU Link Checker
+
+Starting with alpha21, each CLI ZIP includes a standalone checker and its Python source.
+It starts an isolated CPU Link process, negotiates MCP over stdio, checks tool discovery and
+order book depth validation, then verifies public BTC market data with concurrent requests.
+You can run it before connecting an AI client or configuring a Lighter account.
+
+From the extracted ZIP directory, run one of the following commands.
+
+```powershell
+.\cpu-link-check.exe --report cpu-link-check.json
+```
+
+```bash
+./cpu-link-check --report cpu-link-check.json
+```
+
+Add `--offline` to skip live market checks, or `--deployment robinhood` to read Robinhood Chain.
+The checker never sends orders. Reports stay local. A passing run exits with code 0, and
+a failed check exits with code 1. [Full instructions and test scope](https://github.com/cpuprotocol/cpu-link-releases/blob/main/docs/CHECKER.md) · [Standalone source](https://github.com/cpuprotocol/cpu-link-releases/blob/main/cpu_link_check.py)
 
 ## Create and store a Lighter API key
 
