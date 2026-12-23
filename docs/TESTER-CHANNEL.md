@@ -4,21 +4,17 @@ Windows x64 distributions for CPU Link, a local MCP server for Lighter from CPU 
 (Capital Processing Unit). This repository contains release packages and the signed tester
 update feed. The development repository remains private during testing.
 
-Current builds support **Lighter Mainnet and Testnet only**. Robinhood Chain is deferred.
-Alpha17 corrects the known Mainnet OCO preparation defect in alpha16 and stale reference
-prices. Update before live trading and verify existing protection directly in Lighter.
-Updating preserves unresolved-operation records; explicit operator review is required
-before another entry in that market. Core Mainnet acceptance passed locally; manual
-Windows 10/11 acceptance with a signed-in AI client remains a launch gate.
+The current public release is CLI-only and supports Lighter Mainnet, Testnet and live trading on Robinhood Chain. The Windows CLI package uses the signed CPU Protocol feed. If you use alpha18 or earlier, install the current CLI ZIP once to move to this feed.
 
 **This repository is public. Anyone can access these files.** It is not a password-protected
 tester portal. Use a dedicated low-balance test account; never upload credentials or private reports.
 
 ## Install and update
 
-Download the Windows desktop + CLI or CLI-only ZIP from **Releases**, extract it completely,
-and follow `LEEME-README.html`. Python and dependencies are included. The first updater-enabled
-release requires one manual installation. From then on, open **Updates → Check for updates**.
+Download the Windows CLI ZIP from **Releases**, extract it completely,
+and follow `LEEME-README.html`. Python and dependencies are included. Run
+`cpu-lighter-mcp updates check` to look for a newer version and
+`cpu-lighter-mcp updates install` when you are ready to install it.
 
 There is one channel: **testers**. Checks are manual by default; optional six-hour checks run
 while the GUI is open. Installation always requires your action. CPU Link verifies an Ed25519

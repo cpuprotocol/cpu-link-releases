@@ -18,7 +18,7 @@ On macOS or Linux, run `uname -m` to check your architecture. Linux packages are
 
 ## Install on Windows x64
 
-1. Open [CPU Link CLI alpha19](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.19) and download the Windows x64 **CLI-only** ZIP. The ZIP includes Python and the application dependencies.
+1. Open [CPU Link CLI alpha20](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.20) and download the Windows x64 **CLI-only** ZIP. The ZIP includes Python and the application dependencies.
 2. Use Windows PowerShell to check the ZIP against the release's SHA-256 value. Replace the example filename with the downloaded ZIP's full path.
 
 ```powershell
@@ -36,7 +36,7 @@ Use the same PowerShell session for the commands below. Install and sign in to y
 
 ## Install on macOS or Linux
 
-Download the matching ZIP from [CPU Link CLI alpha19](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.19). Replace the example filename below and compare the SHA-256 value to the checksum file attached to the release.
+Download the matching ZIP from [CPU Link CLI alpha20](https://github.com/cpuprotocol/cpu-link-releases/releases/tag/v0.2.0-alpha.20). Replace the example filename below and compare the SHA-256 value to the checksum file attached to the release.
 
 ```bash
 archive="$HOME/Downloads/cpu-lighter-mcp-cli-darwin-arm64.zip"
@@ -79,7 +79,7 @@ Wait for diagnostics to pass before enabling writes. To set up Mainnet later, re
 
 ## Robinhood Chain live trading
 
-CPU Link alpha19 supports live trading on Lighter's Robinhood Chain deployment (`robinhood`). It uses real USDG and a dedicated API key from the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). A live BTC acceptance run verified placing, modifying and canceling a post-only limit order, opening a position, creating reduce-only OCO protection, moving both triggers together, and closing with no open orders.
+CPU Link supports live trading on Lighter's Robinhood Chain deployment (`robinhood`). It uses real USDG and a dedicated API key from the [Lighter Robinhood Chain app](https://robinhoodchain.lighter.xyz/). A live BTC acceptance run verified placing, modifying and canceling a post-only limit order, opening a position, creating reduce-only OCO protection, moving both triggers together, and closing with no open orders.
 
 Run the following with a build that lists `robinhood` in `configure --help`.
 
@@ -119,6 +119,20 @@ To disable writes, run the same command with `--no-live-trading` in place of `--
 | Close the position and clear pending orders | 3.51 s |
 
 These are single-run wall-clock times for the MCP tool request and confirmation calls. Model processing, human review time and independent exchange cross-checks are outside the measurement. The position used less than 1 USDG of allocated margin. The final exchange check showed zero open positions and zero open orders, and live trading was disabled after the run.
+
+## Stdio stress test
+
+Alpha20 queues simultaneous tool calls per client before opening local connections to the shared worker. The public order book is fetched on demand for one market per call. Depth defaults to 50 levels per side and is capped at 250.
+
+We tested the patched alpha20 source through the normal `serve` entry point on macOS Apple Silicon, using live BTC snapshots from Lighter on Robinhood Chain. Each combination ran in three batches after warm-up. Round-trip medians include the upstream market read and local queuing, and exclude model time.
+
+| Simultaneous calls | 50 levels per side | 250 levels per side |
+| --- | ---: | ---: |
+| 1 | 3/3 completed · 288 ms | 3/3 completed · 300 ms |
+| 4 | 12/12 completed · 152 ms | 12/12 completed · 420 ms |
+| 8 | 24/24 completed · 464 ms | 24/24 completed · 599 ms |
+
+All **78/78** calls completed with the fix. On the same test, the published alpha19 bridge completed **49/78** and returned `Connection refused` on the remaining calls. A 250-level snapshot was about **291 KB** on the wire. The slowest eight-call batch at that depth completed in **0.92 s**. Both eight-call batches with a deliberate two-second stdout read pause completed (**16/16**). A repeat using the packaged Apple Silicon executable also completed **78/78** standard calls and **16/16** paused-reader calls. The slowest eight-call batch at 250 levels in that repeat took **0.64 s**. Both runs used one macOS test environment. [Download the individual samples](https://github.com/cpuprotocol/cpu-link-releases/blob/main/docs/stdio-stress-alpha20.json).
 
 ## Connect your AI client
 
@@ -207,7 +221,7 @@ Disabling writes is a permission change. Close positions and cancel orders first
 & $cpuLink updates check
 ```
 
-The per-market configuration applies when your prompt omits those fields. Explicit prompt values override defaults. Use `service restart` when the worker is idle, then reconnect your client if needed. For the move to CPUProtocol, install alpha19 manually using the new release ZIP. Existing tester builds continue to use their original Windows update feed. Automatic updates for the new Windows package depend on the CPUProtocol feed after publication.
+The per-market configuration applies when your prompt omits those fields. Explicit prompt values override defaults. Use `service restart` when the worker is idle, then reconnect your client if needed. Windows CLI users on alpha19 or later can check the CPU Protocol update feed. If you are still using alpha18 or earlier, install the current ZIP manually once to move to that feed. Use the matching release ZIP for macOS or Linux.
 
 ## Troubleshooting and support
 
